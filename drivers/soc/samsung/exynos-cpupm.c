@@ -1345,7 +1345,7 @@ static int extern_idle_ip_init(struct device_node *dn)
 
 		ip = kzalloc(sizeof(struct idle_ip), GFP_KERNEL);
 		if (!ip) {
-			pr_err("Failed to allocate idle_ip [ip=%s].", name);
+			pr_err("Failed to allocate idle_ip [extern-idle-ip %d].", i);
 			spin_unlock_irqrestore(&idle_ip_lock, flags);
 			return -ENOMEM;
 		}
