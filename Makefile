@@ -810,6 +810,10 @@ KBUILD_CFLAGS += -mno-global-merge
 # because -Wuninitialized will still flag when an uninitialized const variable
 # is used.
 KBUILD_CFLAGS += $(call cc-disable-warning, default-const-init-unsafe)
+
+# clang 22+ warns about uninitialized values passed as const pointers;
+# Samsung drivers (sec_battery psy_do_property, kvm get_clidr_el1) do this.
+KBUILD_CFLAGS += $(call cc-disable-warning, uninitialized-const-pointer)
 else
 
 # Warn about unmarked fall-throughs in switch statement.
